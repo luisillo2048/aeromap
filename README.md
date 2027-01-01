@@ -2,8 +2,7 @@
 
 AeroMap es una aplicación web para explorar aeropuertos mediante un mapa
 interactivo, pensada para quienes disfrutan de la aviación. Actualmente muestra
-tres aeropuertos de la zona del Valle de México, junto con su nombre, ciudad y
-códigos IATA y OACI.
+13 aeropuertos de México, junto con su nombre, ciudad y códigos IATA y OACI.
 
 ## Funcionalidades
 
@@ -12,7 +11,12 @@ códigos IATA y OACI.
 - Marcadores para los aeropuertos incluidos en los datos de la aplicación.
 - Ventanas emergentes con información de cada aeropuerto.
 - Ajuste automático del mapa para encuadrar todos los aeropuertos.
-- Índice visual de aviones comerciales con tarjetas de ejemplo.
+- Mapa oscuro y lista de aeropuertos: al elegir uno, el mapa vuela hacia él.
+- Alcance aproximado de cada avión dibujado desde el aeropuerto elegido.
+- Comparador de dos aviones con siluetas a la misma escala.
+- Tarjetas de nueve aviones comerciales con siluetas a proporción.
+- Buscador y filtros por fabricante y tipo de avión.
+- Ficha de cada avión con especificaciones, un dato curioso y su fuente.
 - Estructura preparada para sustituir los datos locales por una futura API.
 
 ## Tecnologías
@@ -24,7 +28,7 @@ códigos IATA y OACI.
 
 ## Requisitos
 
-- Node.js 18 o una versión posterior.
+- Node.js 20.19 o posterior de la rama 20, o Node.js 22.12 o posterior.
 - npm (incluido normalmente con Node.js).
 
 ## Instalación y uso
@@ -79,10 +83,19 @@ npm run preview
 ├── src/
 │   ├── assets/             # Imágenes y recursos de la interfaz
 │   ├── components/
-│   │   └── MapView.jsx     # Inicialización del mapa y sus marcadores
+│   │   ├── AircraftCard.jsx       # Tarjeta de un avión
+│   │   ├── AircraftCompare.jsx    # Comparación de dos aviones
+│   │   ├── AircraftDialog.jsx     # Ficha con las especificaciones
+│   │   ├── AircraftSection.jsx    # Buscador, filtros y tarjetas
+│   │   ├── AircraftSilhouette.jsx # Silueta SVG vista desde arriba
+│   │   ├── AirportsSection.jsx    # Lista de aeropuertos y selector de alcance
+│   │   └── MapView.jsx            # Mapa, marcadores y dibujo del alcance
 │   ├── data/
 │   │   ├── airports.js     # Datos de los aeropuertos
-│   │   └── aircraft.js     # Datos de ejemplo de aviones comerciales
+│   │   └── aircraft.js     # Especificaciones de aviones comerciales
+│   ├── utils/
+│   │   ├── format.js       # Formato de distancias y especificaciones
+│   │   └── geo.js          # Distancias y forma del alcance en el mapa
 │   ├── App.css             # Estilos principales de la aplicación
 │   ├── App.jsx             # Composición de la pantalla principal
 │   ├── index.css           # Estilos globales
@@ -112,7 +125,22 @@ Las coordenadas deben estar en el orden `[latitud, longitud]`, que es el
 formato utilizado por Leaflet. Al volver a cargar la aplicación, el mapa
 incluirá automáticamente el nuevo marcador y ajustará sus límites.
 
+## Añadir o modificar aviones
+
+Los aviones se gestionan en `src/data/aircraft.js`. Copia un objeto existente y
+cambia sus datos. Las medidas van en metros y el alcance en kilómetros. `shape`
+solo sirve para dibujar la silueta; no contiene especificaciones oficiales.
+Incluye siempre en `source` la página de donde salieron los datos.
+
 ## Notas
+
+- El alcance es una aproximación en línea recta. No considera viento, reservas
+  de combustible ni las condiciones de cada aeropuerto.
+- Las coordenadas de los aeropuertos se consultaron en
+  [OurAirports](https://ourairports.com/).
+
+- Las especificaciones de los aviones son de referencia: el alcance y la
+  capacidad cambian según la configuración de cada aerolínea.
 
 - El mapa necesita conexión a Internet para cargar las teselas de
   OpenStreetMap.
